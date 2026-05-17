@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shardkey"
+version = "1.0.0"
+description = "Divisão de segredos pelo esquema de limiar de Shamir sobre GF(2^n)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Ailson Ramon" },
+]
+keywords = ["shamir", "secret-sharing", "threshold", "cryptography", "galois-field", "diceware", "shardkey"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Security :: Cryptography",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+]
+dependencies = []
+
+[project.optional-dependencies]
+pgp = []
+test = []
+
+[project.scripts]
+shardkey = "shardkey.cli:main"
+
+[tool.setuptools]
+packages = ["shardkey"]
+
+[tool.setuptools.package-data]
+shardkey = ["data/diceware/*.txt"]
